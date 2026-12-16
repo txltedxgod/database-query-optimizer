@@ -1,18 +1,13 @@
-.PHONY: all test run lint clean docker-build
+.PHONY: install run test lint clean
 
-all: test
-
-test:
-	pytest
+install:
+	pip install -r requirements.txt
 
 run:
-	python -m optimizer
+	uvicorn db_opt.api:app --reload --host 0.0.0.0 --port 8000
+
+test:
+	pytest -v tests/
 
 lint:
-	@echo "Running lint checks..."
-
-clean:
-	@echo "Cleaning artifacts..."
-
-docker-build:
-	docker build -t app:latest .
+	ruff check .

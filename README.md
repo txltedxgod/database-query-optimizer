@@ -1,20 +1,32 @@
-# Database Query Optimizer
+# database-query-optimizer
 
-PostgreSQL SQL query advisor and `EXPLAIN (FORMAT JSON)` bottleneck detector built with Python and FastAPI.
+[English](README.md) · [Українська](README.uk.md)
 
-## Capabilities
+Heuristic PostgreSQL index advisor (ESR column ordering, GIN trigram/JSONB suggestions, SQL anti-pattern checks) and `EXPLAIN (FORMAT JSON)` bottleneck analyzer over **FastAPI**.
 
-- **ESR Composite Index Synthesis (`QueryOptimizer.analyze_sql`)**: Resolves tables and aliases across `FROM`/`JOIN` clauses and constructs B-Tree index recommendations following the **Equality -> Sort -> Range** column ordering rule.
-- **Specialized PostgreSQL Index Advisors**: Detects leading-wildcard `LIKE`/`ILIKE` patterns (`USING gin (... gin_trgm_ops)`), JSONB containment operators (`USING gin (...)`), and non-SARGable expressions (`LOWER(col)` -> expression indexes).
-- **Query Anti-Pattern Audits**: Flags `SELECT *`, non-SARGable function predicates, deep `OFFSET` pagination, and unfiltered full sequential scans.
-- **EXPLAIN JSON Inspection (`QueryOptimizer.analyze_explain_plan`)**: Recursively scans PostgreSQL query plan trees for expensive sequential scans and external disk sorts.
-- **REST API**: FastAPI endpoints `GET /health`, `POST /api/v1/analyze`, `POST /api/v1/analyze/batch`, and `POST /api/v1/explain`.
+---
 
-## Local Development
+## Quick Start
 
 ```bash
-python -m venv .venv
-.venv/bin/pip install -r requirements.txt ruff
+pip install -r requirements.txt
+uvicorn db_opt.api:app --host 0.0.0.0 --port 8000
+```
+
+### Docker Compose
+
+```bash
+docker compose up --build
+```
+
+## Testing & Linting
+
+```bash
+pip install -r requirements.txt pytest ruff httpx
 ruff check .
 pytest -v tests/
 ```
+
+## License
+
+[MIT](LICENSE)
