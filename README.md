@@ -1,5 +1,7 @@
 # Database Query Optimizer
 
+[English](README.md) · [Українська](README.uk.md)
+
 PostgreSQL SQL query advisor and `EXPLAIN (FORMAT JSON)` bottleneck detector built with Python and FastAPI.
 
 ## Capabilities
